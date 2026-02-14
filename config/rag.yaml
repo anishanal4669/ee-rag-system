@@ -1,0 +1,41 @@
+# RAG system config (loaded by PipelineConfig via env vars)
+rag:
+  chunking:
+    strategy: recursive
+    chunk_size: 1000
+    chunk_overlap: 200
+    min_chunk_size: 100
+
+  chromadb:
+    persist_directory: ./data/chromadb
+    default_collection: default
+    distance_metric: cosine
+
+  retrieval:
+    top_k: 5
+    rerank_strategy: relevance
+    relevance_threshold: 0.0
+    max_context_length: 4000
+
+  gateway:
+    url: http://localhost:8000
+    default_model: gpt-4o-mini
+    timeout: 60.0
+
+  ingestion:
+    max_file_size_mb: 50.0
+    allowed_formats:
+      - txt
+      - pdf
+      - docx
+      - md
+      - html
+
+  collections:
+    presets:
+      - name: general
+        description: General-purpose knowledge base
+      - name: policies
+        description: Policy and compliance documents
+      - name: technical
+        description: Technical documentation
